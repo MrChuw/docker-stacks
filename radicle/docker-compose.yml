@@ -1,6 +1,6 @@
 services:
   radicle:
-    image: "ghcr.io/mrchuw/radicle:1.10.3"
+    image: "ghcr.io/mrchuw/radicle:latest"
     container_name: radicle
     restart: unless-stopped
     user: "1000:1000"
