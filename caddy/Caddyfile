@@ -192,6 +192,19 @@ http://netbird.{$DOMAIN} {
     reverse_proxy /* netbird-dashboard:80
 }
 
+http://notbird.{$DOMAIN} {
+    # Native gRPC (needs HTTP/2 cleartext to backend)
+    @grpc header Content-Type application/grpc*
+    reverse_proxy @grpc h2c://netbird-server2:80
+
+    # Combined server paths (relay, signal, management, OAuth2)
+    @backend path /relay* /ws-proxy/* /api/* /oauth2/*
+    reverse_proxy @backend netbird-server2:80
+
+    # Dashboard (everything else)
+    reverse_proxy /* netbird-dashboard2:80
+}
+
 http://chatproxy.{$DOMAIN} {
   import common
   reverse_proxy chatterino-proxy:8000
