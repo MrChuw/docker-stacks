@@ -1,0 +1,22 @@
+services:
+  radicle:
+    image: "ghcr.io/mrchuw/radicle:1.10.3"
+    container_name: radicle
+    restart: unless-stopped
+    user: "1000:1000"
+    environment:
+      TZ: "Etc/UTC"
+      HOME: /radicle
+      RAD_HOME: /radicle
+      RAD_PASSPHRASE: "${RAD_PASSPHRASE:?Set RAD_PASSPHRASE in .env}"
+      RAD_IDENTITY_ALIAS: "seed-public"
+      RAD_LISTEN_ADDRESS: "0.0.0.0:8776"
+      RAD_LOG_LEVEL: "info"
+      RAD_EXTERNAL_ADDRESSES: ""
+      RAD_CONNECT: ""
+      RAD_SEEDING_POLICY: "block"
+    volumes:
+      - "./data:/radicle"
+    ports:
+      - "8776:8776"
+
